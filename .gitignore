@@ -35,3 +35,16 @@
 .Trashes
 ehthumbs.db
 Thumbs.db
+
+# Claude Code checkpoints and local settings
+.claude/checkpoints/
+.claude/settings.json
+.claude/CLAUDE.md.local
+
+# Jekyll build output and local gems
+_site/
+.jekyll-cache/
+.sass-cache/
+.bundle/
+vendor/
+Gemfile.lock
