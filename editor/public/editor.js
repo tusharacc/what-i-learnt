@@ -161,6 +161,9 @@ window.addEventListener('scroll', event => {
 }, true);
 
 function openPost({ name, content }) {
+  if (!current) setInterval(() => {
+    if (!busy && !dialog.open && dirty()) save.click();
+  }, 60000);
   current = name;
   source.value = content;
   original = source.value;
@@ -190,8 +193,9 @@ source.oninput = () => {
   previewTimer = setTimeout(preview, 180);
 };
 save.onclick = () => run(async () => {
-  await api('PUT', current, { content: source.value });
-  original = source.value;
+  const content = source.value;
+  await api('PUT', current, { content });
+  original = content;
 });
 document.onkeydown = event => {
   if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 's') {

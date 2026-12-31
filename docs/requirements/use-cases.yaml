@@ -1,4 +1,4 @@
-version: 2
+version: 3
 system:
   name: What I learnt! blog
   description: A Jekyll blog on GitHub Pages (blogs.tusharsaurabh.com) with a local-only HTML post 
@@ -492,4 +492,102 @@ use_cases:
     history:
       - version: 2
         task: t-20261231-2dfc
+        change: Added
+  - id: UC-007
+    title: Auto-save the open post every minute when it has changed
+    goal: Author's unsaved edits are saved automatically once a minute, and nothing is written when 
+      there is no change
+    level: subfunction
+    primary_actor: A-author
+    stakeholders:
+      - who: Blog Author
+        interest: Edits are not lost if the tab closes or the browser crashes, without having to 
+          press Save
+    preconditions:
+      - A post is open in the editor
+      - Local editor server is running
+    trigger: The one-minute auto-save interval elapses
+    main_flow:
+      - System checks whether the open post has unsaved changes (source differs from the last saved 
+        content)
+      - System saves the post through the same path as a manual save
+      - System marks the post as saved and the status indicator shows Saved
+    extensions:
+      - at: 1
+        condition: No unsaved changes (or no post is open)
+        steps:
+          - System does nothing; no request is sent to the server
+          - Use case ends until the next interval
+      - at: 1
+        condition: A save, upload, or other operation is already in progress, or the new-post dialog
+          is open
+        steps:
+          - System skips this tick and checks again at the next interval
+    errors:
+      - at: 2
+        condition: File cannot be written or the server is unreachable
+        steps:
+          - System shows the error; the editor content is kept and stays marked unsaved
+          - System retries at the next interval
+    postconditions:
+      success:
+        - Post file in _posts/ contains the latest edits; dirty state is cleared
+      failure:
+        - Existing file content is unchanged and the editor content is kept as unsaved
+    acceptance_criteria:
+      - id: UC-007-AC1
+        text: While a post has unsaved changes, it is saved automatically within one minute of the 
+          previous check (interval of 60 seconds)
+      - id: UC-007-AC2
+        text: When the post has no unsaved changes at a tick, no PUT /api/posts/NAME request is made
+      - id: UC-007-AC3
+        text: After an auto-save the dirty state is cleared, the Save button is disabled and the 
+          status shows Saved
+      - id: UC-007-AC4
+        text: Auto-save uses the same PUT /api/posts/NAME endpoint and validation as manual save; no
+          server changes or new dependencies are needed
+      - id: UC-007-AC5
+        text: Auto-save never runs concurrently with another save or upload, and never saves content
+          older than what is in the source pane
+      - id: UC-007-AC6
+        text: A failed auto-save keeps the content and unsaved state, shows the error, and is 
+          retried at the next interval
+      - id: UC-007-AC7
+        text: Manual save (button, Ctrl/Cmd+S) still works unchanged
+    nfr:
+      - Auto-save runs in the browser only; no background activity when no post is open
+    relations:
+      - type: extend
+        target: UC-003
+    sequence:
+      participants:
+        - id: ui
+          name: Editor UI (browser)
+        - id: srv
+          name: Local editor server
+        - id: fs
+          name: _posts/ directory
+      steps:
+        - loop:
+            when: every 60 seconds
+            steps:
+              - opt:
+                  when: open post has unsaved changes
+                  steps:
+                    - from: ui
+                      to: srv
+                      msg: PUT /api/posts/NAME
+                    - from: srv
+                      to: fs
+                      msg: write file
+                    - from: srv
+                      to: ui
+                      msg: saved
+                      reply: true
+                    - from: ui
+                      to: ui
+                      msg: clear dirty state, show Saved
+    history:
+      - version: 3
+        task: t-20261231-dd50
         change: Added

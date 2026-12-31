@@ -2,6 +2,12 @@
 
 Newest first. One entry per factory iteration.
 
+## v3 — 2026-12-31 — task `t-20261231-dd50`
+
+- **Added**: UC-007
+
+The author asked for periodic auto-save that writes only when the post has changed. This is a new behaviour layered on the existing save flow of UC-003, so it gets its own use case that extends UC-003.
+
 ## v2 — 2026-12-31 — task `t-20261231-2dfc`
 
 - **Added**: UC-004, UC-005, UC-006
