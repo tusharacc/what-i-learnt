@@ -1,0 +1,13 @@
+sequenceDiagram
+    autonumber
+    participant ui as Editor UI (browser)
+    participant srv as Local editor server
+    participant fs as _posts/ directory
+    loop every 60 seconds
+        opt open post has unsaved changes
+            ui->>srv: PUT /api/posts/NAME
+            srv->>fs: write file
+            srv-->>ui: saved
+            ui->>ui: clear dirty state, show Saved
+        end
+    end

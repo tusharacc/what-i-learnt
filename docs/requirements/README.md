@@ -4,7 +4,7 @@
 
 A Jekyll blog on GitHub Pages (blogs.tusharsaurabh.com) with a local-only HTML post editor for authoring posts in _posts/.
 
-Version 2. Diagram: [use-case.excalidraw](diagrams/use-case.excalidraw). Open `.excalidraw` files at excalidraw.com or in the factory dashboard.
+Version 3. Diagram: [use-case.excalidraw](diagrams/use-case.excalidraw). Open `.excalidraw` files at excalidraw.com or in the factory dashboard.
 
 ## Actors
 
@@ -25,3 +25,4 @@ Version 2. Diagram: [use-case.excalidraw](diagrams/use-case.excalidraw). Open `.
 | [UC-004](use-cases/UC-004.md) | Provide the standard post stylesheet | Blog Developer | active |
 | [UC-005](use-cases/UC-005.md) | Insert formatted elements from a context menu | Blog Author | active |
 | [UC-006](use-cases/UC-006.md) | Upload an image into a post | Blog Author | active |
+| [UC-007](use-cases/UC-007.md) | Auto-save the open post every minute when it has changed | Blog Author | active |
