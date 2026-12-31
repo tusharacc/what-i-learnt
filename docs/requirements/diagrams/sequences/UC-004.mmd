@@ -1,0 +1,8 @@
+sequenceDiagram
+    autonumber
+    participant ui as Editor preview frame
+    participant srv as Local editor server
+    participant css as assets/post.css
+    ui->>srv: GET /assets/post.css
+    srv->>css: read file
+    srv-->>ui: stylesheet

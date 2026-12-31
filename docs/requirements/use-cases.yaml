@@ -1,4 +1,4 @@
-version: 1
+version: 2
 system:
   name: What I learnt! blog
   description: A Jekyll blog on GitHub Pages (blogs.tusharsaurabh.com) with a local-only HTML post 
@@ -8,14 +8,17 @@ actors:
     name: Blog Author
   - id: A-reader
     name: Blog Reader
+  - id: A-developer
+    name: Blog Developer
   - id: A-github-pages
     name: GitHub Pages / Jekyll
     kind: system
 use_cases:
   - id: UC-001
     title: Publish a post on the blog
-    goal: Reader can read posts rendered with the shared post layout at blogs.tusharsaurabh.com
-    primary_actor: A-reader
+    goal: Author publishes posts so Readers can read them, rendered with the shared post layout, at 
+      blogs.tusharsaurabh.com
+    primary_actor: A-author
     secondary_actors:
       - A-github-pages
     stakeholders:
@@ -30,7 +33,6 @@ use_cases:
       - GitHub Pages builds the site with Jekyll using _config.yml
       - Jekyll renders each file in _posts/ using _layouts/post.html
       - System publishes the site at blogs.tusharsaurabh.com
-      - Reader opens a post
     errors:
       - at: 1
         condition: Non-site files (editor sources, scripts, dependencies) are not excluded or are 
@@ -50,6 +52,9 @@ use_cases:
       - id: UC-001-AC3
         text: Existing posts (including the two HTML posts) render identically before and after the 
           editor is added
+      - id: UC-001-AC4
+        text: _layouts/post.html links the shared stylesheet assets/post.css, so every post is 
+          styled from one source
     nfr:
       - No change to url/baseurl in _config.yml (https://blogs.tusharsaurabh.com, empty baseurl)
     sequence:
@@ -58,8 +63,6 @@ use_cases:
           actor: A-author
         - id: gh
           actor: A-github-pages
-        - id: reader
-          actor: A-reader
       steps:
         - from: author
           to: gh
@@ -67,17 +70,13 @@ use_cases:
         - from: gh
           to: gh
           msg: jekyll build (_config.yml, _layouts/post.html, _posts/*)
-        - from: reader
-          to: gh
-          msg: GET post page
-        - from: gh
-          to: reader
-          msg: rendered post
-          reply: true
     history:
       - version: 1
         task: t-20261231-4738
         change: Added
+      - version: 2
+        task: t-20261231-2dfc
+        change: 'Changed: acceptance_criteria, goal, primary_actor, secondary_actors'
   - id: UC-002
     title: Exclude editor files from the site build
     goal: The local editor lives in the repo but is never built or deployed by Jekyll/GitHub Pages
@@ -182,6 +181,10 @@ use_cases:
         text: Server binds to localhost only
       - id: UC-003-AC6
         text: Preview strips front matter before rendering
+      - id: UC-003-AC7
+        text: The preview frame loads the same assets/post.css as the published layout (served by 
+          the local editor server), so a post without an inline <style> block looks the same in 
+          preview and on the blog
     nfr:
       - 'Lightweight: minimal dependencies, runs with a single command'
     relations:
@@ -246,4 +249,247 @@ use_cases:
     history:
       - version: 1
         task: t-20261231-4738
+        change: Added
+      - version: 2
+        task: t-20261231-2dfc
+        change: 'Changed: acceptance_criteria'
+  - id: UC-004
+    title: Provide the standard post stylesheet
+    goal: Developer (with Claude) maintains one standard stylesheet, extracted from the two existing
+      HTML articles and the post layout, which Author consumes so preview and published blog look 
+      identical
+    level: subfunction
+    primary_actor: A-developer
+    secondary_actors:
+      - A-author
+      - A-github-pages
+    stakeholders:
+      - who: Blog Author
+        interest: Consumes the stylesheet without writing or maintaining CSS; preview matches the 
+          published result
+      - who: Blog Reader
+        interest: A consistent look across all articles
+    preconditions:
+      - assets/post.css exists in the repository
+    trigger: A post is rendered, in the editor preview or on the published site
+    main_flow:
+      - System loads assets/post.css (design tokens, typography, headings, subtitle, bold/italic, 
+        callouts, code blocks, tables, pipeline diagrams, images)
+      - System renders the post body styled by the shared classes
+    extensions:
+      - at: 1
+        condition: Existing post declares its own inline <style> block
+        steps:
+          - System applies the inline rules after the shared stylesheet, so the existing post 
+            renders as before
+    postconditions:
+      success:
+        - Post looks the same in the editor preview and on the published blog
+    acceptance_criteria:
+      - id: UC-004-AC1
+        text: assets/post.css exists and defines the design tokens and the component classes used by
+          the 2026-02-13 and 2026-03-18 HTML posts
+      - id: UC-004-AC2
+        text: _layouts/post.html links /assets/post.css; the same rules are not duplicated inline in
+          the layout
+      - id: UC-004-AC3
+        text: The editor server serves assets/post.css (and uploaded images under /assets/) to the 
+          preview frame
+      - id: UC-004-AC4
+        text: The two existing HTML posts render visually unchanged after the extraction
+      - id: UC-004-AC5
+        text: '`bundle exec jekyll build` succeeds and _site/assets/post.css is present'
+    relations:
+      - type: include
+        target: UC-001
+    sequence:
+      participants:
+        - id: ui
+          name: Editor preview frame
+        - id: srv
+          name: Local editor server
+        - id: css
+          name: assets/post.css
+      steps:
+        - from: ui
+          to: srv
+          msg: GET /assets/post.css
+        - from: srv
+          to: css
+          msg: read file
+        - from: srv
+          to: ui
+          msg: stylesheet
+          reply: true
+    history:
+      - version: 2
+        task: t-20261231-2dfc
+        change: Added
+  - id: UC-005
+    title: Insert formatted elements from a context menu
+    goal: Author picks standard elements (Title, Subtitle, Bold, Italics, callouts, code blocks) 
+      from a right-click menu and gets the matching HTML in the source
+    primary_actor: A-author
+    stakeholders:
+      - who: Blog Author
+        interest: Format posts consistently without hand-typing HTML and class names
+    preconditions:
+      - A post is open in the editor
+    trigger: Author right-clicks in the source editor
+    main_flow:
+      - Author optionally selects text in the source editor
+      - Author right-clicks
+      - System shows a custom context menu of standard elements instead of the browser menu
+      - Author picks an element
+      - System wraps the selection in the element's markup (or inserts a placeholder at the cursor 
+        when nothing is selected)
+      - System updates the preview
+    extensions:
+      - at: 4
+        condition: Author presses Escape or clicks elsewhere
+        steps:
+          - System closes the menu without changing the source
+    postconditions:
+      success:
+        - Source contains markup using classes defined in assets/post.css
+      failure:
+        - Source is unchanged
+    acceptance_criteria:
+      - id: UC-005-AC1
+        text: Right-click in the source textarea opens a custom menu; the native menu is suppressed 
+          there only
+      - id: UC-005-AC2
+        text: Menu offers at least Title, Subtitle, Bold, Italics, Callout and Code block
+      - id: UC-005-AC3
+        text: With a selection the item wraps it, e.g. Bold gives <strong>...</strong>, Italics 
+          gives <em>...</em>
+      - id: UC-005-AC4
+        text: With no selection the item inserts placeholder markup at the cursor
+      - id: UC-005-AC5
+        text: Inserted markup uses only classes present in assets/post.css
+      - id: UC-005-AC6
+        text: The menu closes on Escape, outside click or after a pick, and the preview refreshes 
+          after an insertion
+    relations:
+      - type: include
+        target: UC-004
+    sequence:
+      participants:
+        - id: author
+          actor: A-author
+        - id: ui
+          name: Editor UI (browser)
+      steps:
+        - from: author
+          to: ui
+          msg: right-click in source
+        - from: ui
+          to: author
+          msg: context menu of elements
+          reply: true
+        - from: author
+          to: ui
+          msg: pick element
+        - from: ui
+          to: ui
+          msg: wrap selection or insert at cursor
+        - from: ui
+          to: ui
+          msg: refresh preview frame
+    history:
+      - version: 2
+        task: t-20261231-2dfc
+        change: Added
+  - id: UC-006
+    title: Upload an image into a post
+    goal: Author uploads an image and gets an img tag for it inserted into the post
+    primary_actor: A-author
+    stakeholders:
+      - who: Blog Author
+        interest: Add images without copying files by hand
+      - who: Blog Reader
+        interest: Images load on the published site
+    preconditions:
+      - A post is open in the editor
+    trigger: Author picks Insert image from the context menu (or an upload control)
+    main_flow:
+      - Author chooses an image file
+      - System sends the file to the local editor server
+      - System validates type and size and stores it in assets/ under a safe unique name
+      - System returns the site-root path
+      - System inserts an img tag with src /assets/NAME and an alt placeholder at the cursor
+      - System updates the preview, which shows the image
+    extensions:
+      - at: 3
+        condition: A file with the same name already exists
+        steps:
+          - System keeps the existing file and stores the new one under a non-colliding name
+    errors:
+      - at: 3
+        condition: File is not an allowed image type, is too large, or has an unsafe name
+        steps:
+          - System rejects the upload with an error message; nothing is written or inserted
+    postconditions:
+      success:
+        - Image file in assets/ and img tag in the source, ready to commit
+      failure:
+        - No file written and source unchanged
+    acceptance_criteria:
+      - id: UC-006-AC1
+        text: Uploaded images are written only inside assets/ with a sanitized file name; path 
+          traversal in the name is rejected
+      - id: UC-006-AC2
+        text: Only png, jpg/jpeg, gif, webp and svg are accepted, up to a documented size limit; 
+          other types are rejected
+      - id: UC-006-AC3
+        text: An existing file is never overwritten
+      - id: UC-006-AC4
+        text: The inserted src is root-relative (/assets/NAME) so it works in the preview and on the
+          published site
+      - id: UC-006-AC5
+        text: Upload endpoint is reachable on localhost only and adds no new runtime dependencies
+      - id: UC-006-AC6
+        text: Image is visible in the preview after insertion
+    relations:
+      - type: include
+        target: UC-004
+    sequence:
+      participants:
+        - id: author
+          actor: A-author
+        - id: ui
+          name: Editor UI (browser)
+        - id: srv
+          name: Local editor server
+        - id: fs
+          name: assets/ directory
+      steps:
+        - from: author
+          to: ui
+          msg: choose image file
+        - from: ui
+          to: srv
+          msg: POST /api/images
+        - from: srv
+          to: fs
+          msg: write assets/SAFE-NAME
+        - alt:
+            - when: valid image
+              steps:
+                - from: srv
+                  to: ui
+                  msg: 201 with path /assets/NAME
+                  reply: true
+                - from: ui
+                  to: ui
+                  msg: insert img tag, refresh preview
+            - when: invalid type or too large
+              steps:
+                - from: srv
+                  to: ui
+                  msg: 4xx error
+                  reply: true
+    history:
+      - version: 2
+        task: t-20261231-2dfc
         change: Added

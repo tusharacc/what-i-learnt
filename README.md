@@ -17,6 +17,8 @@ _Create a site or blog from your GitHub repositories with GitHub Pages._
 
 Run `npm start` with Node.js 20+ and open http://localhost:4001. No install is needed. Create or edit HTML posts in `_posts/`, preview as you type, and save with Ctrl/Cmd-S. Markdown posts are unavailable. Jekyll excludes the editor from the public site.
 
+Right-click in Source to format selected HTML or insert a placeholder at the caret. Choose **Insert image…** to upload a PNG, JPEG, GIF, WebP or SVG up to 5 MiB. The editor writes it immediately to `assets/`, even if you discard the post. Rename duplicate files before uploading. Edit the selected alt text to describe the image.
+
 <!--
   <<< Author notes: Finish >>>
   Review what we learned, ask for feedback, provide next steps.

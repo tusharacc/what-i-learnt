@@ -4,7 +4,7 @@
 
 A Jekyll blog on GitHub Pages (blogs.tusharsaurabh.com) with a local-only HTML post editor for authoring posts in _posts/.
 
-Version 1. Diagram: [use-case.excalidraw](diagrams/use-case.excalidraw). Open `.excalidraw` files at excalidraw.com or in the factory dashboard.
+Version 2. Diagram: [use-case.excalidraw](diagrams/use-case.excalidraw). Open `.excalidraw` files at excalidraw.com or in the factory dashboard.
 
 ## Actors
 
@@ -12,12 +12,16 @@ Version 1. Diagram: [use-case.excalidraw](diagrams/use-case.excalidraw). Open `.
 |---|---|---|
 | `A-author` | Blog Author | primary |
 | `A-reader` | Blog Reader | primary |
+| `A-developer` | Blog Developer | primary |
 | `A-github-pages` | GitHub Pages / Jekyll | system |
 
 ## Use cases
 
 | ID | Title | Primary actor | Status |
 |---|---|---|---|
-| [UC-001](use-cases/UC-001.md) | Publish a post on the blog | Blog Reader | active |
+| [UC-001](use-cases/UC-001.md) | Publish a post on the blog | Blog Author | active |
 | [UC-002](use-cases/UC-002.md) | Exclude editor files from the site build | Blog Author | active |
 | [UC-003](use-cases/UC-003.md) | Write an HTML post with live preview | Blog Author | active |
+| [UC-004](use-cases/UC-004.md) | Provide the standard post stylesheet | Blog Developer | active |
+| [UC-005](use-cases/UC-005.md) | Insert formatted elements from a context menu | Blog Author | active |
+| [UC-006](use-cases/UC-006.md) | Upload an image into a post | Blog Author | active |

@@ -1,0 +1,9 @@
+sequenceDiagram
+    autonumber
+    actor author as Blog Author
+    participant ui as Editor UI (browser)
+    author->>ui: right-click in source
+    ui-->>author: context menu of elements
+    author->>ui: pick element
+    ui->>ui: wrap selection or insert at cursor
+    ui->>ui: refresh preview frame

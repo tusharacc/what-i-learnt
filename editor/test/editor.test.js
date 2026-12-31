@@ -32,6 +32,73 @@ test('local editor API', async t => {
   await new Promise(resolve => server.listen(0, '127.0.0.1', resolve));
   t.after(() => server.close());
   const base = 'http://127.0.0.1:' + server.address().port;
+  const assets = path.join(root, 'assets');
+  fs.mkdirSync(assets);
+  fs.copyFileSync(path.resolve(__dirname, '../../assets/post.css'), path.join(assets, 'post.css'));
+  fs.writeFileSync(path.join(assets, 'main.scss'), 'private');
+  fs.symlinkSync('../outside.html', path.join(assets, 'link.png'));
+  const png = Buffer.from('89504e470d0a1a0a', 'hex');
+  const upload = (name, body = png, type = 'image/png', headers = {}) =>
+    fetch(base + '/api/images?name=' + encodeURIComponent(name), {
+      method: 'POST', body, headers: { 'Content-Type': type, ...headers }
+    });
+
+  await t.test('confines assets and checks request origin before uploads and reads', async () => {
+    const css = await fetch(base + '/assets/post.css');
+    assert.equal(css.headers.get('content-type'), 'text/css');
+    assert.equal(await css.text(), fs.readFileSync(path.join(assets, 'post.css'), 'utf8'));
+    for (const name of ['main.scss', 'link.png', '..%2Fpost.css', 'sub%5Cpost.css', 'sub%2F..%2Fpost.css']) {
+      assert.equal((await fetch(base + '/assets/' + name)).status, 404);
+    }
+    const headers = { Origin: 'https://example.org' };
+    assert.equal((await fetch(base + '/assets/post.css', { headers })).status, 403);
+    assert.equal((await upload('remote.png', png, 'image/png', headers)).status, 403);
+    for (const [url, method] of [['/assets/post.css', 'GET'], ['/api/images?name=x.png', 'POST']]) {
+      const status = await new Promise((resolve, reject) => {
+        const request = require('node:http').request(base + url, {
+          method, headers: { Host: 'example.org' }
+        }, response => {
+          response.resume();
+          resolve(response.statusCode);
+        });
+        request.on('error', reject);
+        request.end();
+      });
+      assert.equal(status, 403);
+    }
+  });
+
+  await t.test('sanitizes names, preserves bytes and never overwrites', async () => {
+    const response = await upload('._My  Photo.PNG');
+    assert.equal(response.status, 201);
+    assert.deepEqual(await response.json(), { path: '/assets/my-photo.png' });
+    assert.equal((await upload('my-photo.png', Buffer.concat([png, png]))).status, 409);
+    assert.equal((await upload('link.png')).status, 409);
+    const image = await fetch(base + '/assets/my-photo.png');
+    assert.equal(image.headers.get('content-type'), 'image/png');
+    assert.deepEqual(Buffer.from(await image.arrayBuffer()), png);
+  });
+
+  await t.test('checks image signatures, extensions and 5 MiB limit', async () => {
+    for (const [ext, type, bytes] of [
+      ['jpg', 'image/jpeg', '\xff\xd8\xff'], ['jpeg', 'image/jpeg', '\xff\xd8\xff'],
+      ['gif', 'image/gif', 'GIF89a'], ['webp', 'image/webp', 'RIFF0000WEBP'],
+      ['svg', 'image/svg+xml', '<?xml version="1.0"?><svg/>']
+    ]) {
+      const name = 'image.' + ext;
+      assert.equal((await upload(name, png, type)).status, 400);
+      assert.equal((await upload(name, Buffer.from(bytes, 'latin1'), type)).status, 201);
+      assert.equal((await fetch(base + '/assets/' + name)).headers.get('content-type'), type);
+    }
+    for (const name of ['', '../x.png', 'sub/x.png', 'sub\\x.png', 'x\0.png', 'x.html', 'x.jpg']) {
+      assert.equal((await upload(name)).status, 400, name);
+    }
+    assert.equal((await upload('bad.png', png, 'text/plain')).status, 400);
+    assert.equal((await upload('bad.png', 'invalid')).status, 400);
+    const limit = 5 * 1024 * 1024;
+    assert.equal((await upload('large.png', Buffer.concat([png], limit + 1))).status, 413);
+    assert.equal((await upload('large.png', Buffer.concat([png], limit))).status, 201);
+  });
   const api = (suffix = '', method = 'GET', data) =>
     fetch(base + '/api/posts' + suffix, { method, body: method === 'GET' ? undefined : JSON.stringify(data) });
 
@@ -82,4 +149,28 @@ test('local editor API', async t => {
     assert.equal((await api('/missing.html', 'PUT', { content: '---\n---' })).status, 404);
     assert.equal((await api('', 'POST', { title: 'x'.repeat(2 ** 21) })).status, 413);
   });
+});
+
+test('snippets wrap raw HTML or select placeholders using only shared styles', () => {
+  const { items, apply } = require('../public/snippets');
+  const css = fs.readFileSync(path.resolve(__dirname, '../../assets/post.css'), 'utf8').replace(/\/\*[\s\S]*?\*\//g, '');
+  const expected = {
+    Title: '<h1>$</h1>', Subtitle: '<p class="subtitle">$</p>',
+    Bold: '<strong>$</strong>', Italics: '<em>$</em>',
+    Callout: '<div class="callout"><div class="callout-title">Note</div>$</div>',
+    'Code block': '<pre><code>$</code></pre>'
+  };
+  for (const [label, template] of Object.entries(expected)) {
+    const item = items.find(item => item.label === label);
+    assert.ok(item?.placeholder);
+    for (const selection of ['<i>x</i>', '']) {
+      const result = apply('a' + selection + 'b', 1, 1 + selection.length, item);
+      const text = selection || item.placeholder;
+      assert.equal(result.value, 'a' + template.replace('$', text) + 'b');
+      assert.equal(result.value.slice(result.selStart, result.selEnd), text);
+      for (const [, name] of result.value.matchAll(/class="([^"]+)"/g)) {
+        assert.match(css, new RegExp('\\.' + name + '\\b'));
+      }
+    }
+  }
 });

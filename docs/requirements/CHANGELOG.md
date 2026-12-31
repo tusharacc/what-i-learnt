@@ -2,6 +2,14 @@
 
 Newest first. One entry per factory iteration.
 
+## v2 — 2026-12-31 — task `t-20261231-2dfc`
+
+- **Added**: UC-004, UC-005, UC-006
+- **Changed**: UC-001 (acceptance_criteria, goal, primary_actor, secondary_actors), UC-003 (acceptance_criteria)
+- **New actors**: A-developer
+
+A Reader never publishes a post, and the Author does not maintain the shared stylesheet. The developer and Claude create it, and the Author only consumes it. The actor roles in UC-001 and UC-004 are corrected to match.
+
 ## v1 — 2026-12-31 — task `t-20261231-4738`
 
 - **Added**: UC-001, UC-002, UC-003

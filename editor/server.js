@@ -2,21 +2,28 @@ const http = require('node:http');
 const fs = require('node:fs');
 const path = require('node:path');
 const { listPosts, readPost, savePost, createPost } = require('./lib/posts');
+const { assetsDir, imageTypes, imageLimit, saveImage } = require('./lib/images');
 
+const assetTypes = { ...imageTypes, '.css': 'text/css' };
 const publicDir = path.join(__dirname, 'public');
 const types = { '.html': 'text/html', '.css': 'text/css', '.js': 'text/javascript' };
 const limit = 2 * 1024 * 1024;
 
-async function body(req) {
+async function rawBody(req, maxSize, message) {
   const chunks = [];
   let size = 0;
   for await (const chunk of req) {
     size += chunk.length;
-    if (size > limit) throw Object.assign(new Error('Post exceeds 2 MiB'), { status: 413 });
+    if (size > maxSize) throw Object.assign(new Error(message), { status: 413 });
     chunks.push(chunk);
   }
+  return Buffer.concat(chunks);
+}
+
+async function body(req) {
+  const bytes = await rawBody(req, limit, 'Post exceeds 2 MiB');
   try {
-    return JSON.parse(Buffer.concat(chunks).toString());
+    return JSON.parse(bytes.toString());
   } catch {
     throw new Error('Invalid JSON');
   }
@@ -36,6 +43,25 @@ function createServer() {
         return json(403, { error: 'Local requests only' });
       }
       const url = decodeURIComponent(req.url.split('?')[0]);
+      if (url === '/api/images' && req.method === 'POST') {
+        const name = new URL(req.url, 'http://localhost').searchParams.get('name');
+        const type = (req.headers['content-type'] || '').split(';')[0].toLowerCase();
+        if (!Object.values(imageTypes).includes(type)) throw new Error('Expected an image');
+        const bytes = await rawBody(req, imageLimit, 'Image exceeds 5 MiB');
+        return json(201, saveImage(name, bytes, type));
+      }
+      if (url.startsWith('/assets/') && req.method === 'GET') {
+        const name = url.slice('/assets/'.length);
+        const file = path.resolve(assetsDir, name);
+        const type = assetTypes[path.extname(name).toLowerCase()];
+        if (!type || name.includes('..') || /[\\/\0]/.test(name) ||
+            path.dirname(file) !== assetsDir || !fs.lstatSync(file).isFile()) {
+          return json(404, { error: 'Asset not found' });
+        }
+        const data = fs.readFileSync(file);
+        res.writeHead(200, { 'Content-Type': type, 'Content-Security-Policy': 'sandbox' });
+        return res.end(data);
+      }
       if (url === '/api/posts') {
         if (req.method === 'GET') return json(200, listPosts());
         if (req.method === 'POST') return json(201, createPost(await body(req)));
