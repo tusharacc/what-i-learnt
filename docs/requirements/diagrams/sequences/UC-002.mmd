@@ -1,0 +1,6 @@
+sequenceDiagram
+    autonumber
+    participant jekyll as GitHub Pages / Jekyll
+    participant cfg as _config.yml
+    jekyll->>cfg: read exclude list
+    cfg-->>jekyll: editor paths excluded

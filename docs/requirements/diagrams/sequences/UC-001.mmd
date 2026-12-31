@@ -1,0 +1,9 @@
+sequenceDiagram
+    autonumber
+    actor author as Blog Author
+    participant gh as GitHub Pages / Jekyll
+    actor reader as Blog Reader
+    author->>gh: git push
+    gh->>gh: jekyll build (_config.yml, _layouts/post.html, _posts/*)
+    reader->>gh: GET post page
+    gh-->>reader: rendered post

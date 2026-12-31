@@ -1,0 +1,21 @@
+sequenceDiagram
+    autonumber
+    actor author as Blog Author
+    participant ui as Editor UI (browser)
+    participant srv as Local editor server
+    participant fs as _posts/ directory
+    author->>ui: open editor
+    ui->>srv: GET list of posts
+    srv->>fs: list *.html
+    srv-->>ui: post names
+    author->>ui: select post
+    ui->>srv: GET post content
+    srv->>fs: read file
+    srv-->>ui: source
+    loop author types
+        ui->>ui: refresh preview frame
+    end
+    author->>ui: save
+    ui->>srv: PUT/POST post content
+    srv->>fs: write file
+    srv-->>ui: saved
