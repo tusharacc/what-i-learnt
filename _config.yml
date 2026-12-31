@@ -11,3 +11,16 @@ minima:
   social_links:
     - { platform: github,  user_url: "https://github.com/tusharacc" }
     - { platform: linkedin, user_url: "https://www.linkedin.com/in/tushar-saurabh-49ba8a63/" }
+
+exclude:
+  - editor
+  - package.json
+  - package-lock.json
+  - node_modules
+  - docs
+  - Gemfile
+  - Gemfile.lock
+  - vendor
+  - .sass-cache
+  - .jekyll-cache
+  - gemfiles

@@ -1,0 +1,44 @@
+:root {
+  color-scheme: dark;
+  --bg: #0f1117;
+  --surface: #1a1d27;
+  --border: #2e3450;
+  --accent: #6c8ef7;
+  --text: #e2e8f0;
+  --muted: #94a3b8;
+}
+* { box-sizing: border-box }
+body, dialog { margin: 0; background: var(--bg); color: var(--text); font: 14px system-ui }
+body { display: flex; flex-direction: column; height: 100dvh }
+header, aside, dialog { background: var(--surface) }
+header { display: flex; align-items: center; gap: 14px; padding: 14px; border-bottom: 1px solid var(--border) }
+strong { font-size: 18px }
+#status { margin-left: auto; color: var(--muted) }
+#status.dirty { color: #fbbf24 }
+main { display: grid; grid-template-columns: minmax(180px, 18%) 1fr 1fr; flex: 1; min-height: 0 }
+aside, section { overflow: auto; border-right: 1px solid var(--border) }
+section { display: flex; flex-direction: column }
+h2 { color: var(--muted); font-size: 12px; letter-spacing: .1em; text-transform: uppercase; margin: 16px }
+button, input { border: 1px solid var(--border); border-radius: 7px; padding: 9px 12px; background: var(--bg); color: inherit; font: inherit }
+button { cursor: pointer }
+button:disabled { opacity: .5; cursor: default }
+button:hover { border-color: var(--accent) }
+#save, button[type=submit] { background: var(--accent); color: var(--bg); font-weight: 700 }
+nav { padding: 0 6px }
+nav button { width: 100%; background: transparent; text-align: left; overflow-wrap: anywhere; border-color: transparent }
+nav button[aria-current=true] { background: #22263a; color: #b0c6ff }
+textarea, iframe { width: 100%; flex: 1; border: 0; min-height: 0 }
+textarea { padding: 16px; resize: none; background: #141720; color: inherit; font: 14px/1.6 monospace; tab-size: 2 }
+iframe { background: white; color-scheme: light }
+dialog { margin: auto; border-radius: 12px; border: 1px solid var(--border); padding: 24px; width: min(380px, 95vw) }
+dialog::backdrop { background: #0009 }
+label, input { display: block; width: 100% }
+form label { margin: 18px 0 }
+input { margin-top: 6px }
+[role=alert]:not(:empty) { background: #53212b; padding: 12px; border-radius: 8px; margin-top: 8px }
+#toast { position: fixed; bottom: 16px; left: 16px }
+@media (max-width: 800px) {
+  main { grid-template-columns: 1fr; grid-template-rows: auto 1fr 1fr }
+  aside { max-height: 120px }
+  header { flex-wrap: wrap; gap: 6px }
+}
