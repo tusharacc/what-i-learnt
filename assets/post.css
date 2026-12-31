@@ -462,6 +462,19 @@
 
   /* ── Subtitle / inline meta (HTML posts) ── */
   .subtitle { color: var(--muted); font-size: 1.05rem; max-width: 600px; line-height: 1.6; }
+  /* Tagline directly under the post title; needs to outrank ".post-wrapper p" */
+  .post-wrapper article > h1:has(+ .subtitle) { margin-bottom: 0.4rem; }
+  .post-wrapper article > h1 + .subtitle {
+    color: var(--muted);
+    font-family: Georgia, "Times New Roman", serif;
+    font-style: italic;
+    font-size: 1.1rem;
+    line-height: 1.5;
+    margin: 0 0 2rem;
+    padding-bottom: 1.25rem;
+    border-bottom: 1px solid var(--border);
+    max-width: none;
+  }
   .meta {
     display: flex;
     align-items: center;
