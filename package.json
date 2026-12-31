@@ -1,0 +1,7 @@
+{
+  "private": true,
+  "scripts": {
+    "start": "node editor/server.js",
+    "test": "node --test editor/test/"
+  }
+}

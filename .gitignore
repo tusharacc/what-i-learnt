@@ -36,6 +36,8 @@
 ehthumbs.db
 Thumbs.db
 
+node_modules/
+
 # Claude Code checkpoints and local settings
 .claude/checkpoints/
 .claude/settings.json

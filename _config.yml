@@ -21,7 +21,14 @@ defaults:
 exclude:
   - CLAUDE.md
   - CNAME
+  - editor
+  - package.json
+  - package-lock.json
+  - docs
   - Gemfile
   - Gemfile.lock
   - node_modules
   - vendor
+  - .sass-cache
+  - .jekyll-cache
+  - gemfiles

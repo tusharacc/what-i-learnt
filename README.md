@@ -13,6 +13,10 @@ _Create a site or blog from your GitHub repositories with GitHub Pages._
 
 </header>
 
+## Local editor
+
+Run `npm start` with Node.js 20+ and open http://localhost:4001. No install is needed. Create or edit HTML posts in `_posts/`, preview as you type, and save with Ctrl/Cmd-S. Markdown posts are unavailable. Jekyll excludes the editor from the public site.
+
 <!--
   <<< Author notes: Finish >>>
   Review what we learned, ask for feedback, provide next steps.

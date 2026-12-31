@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>What I learnt! · Local editor</title>
+  <link rel="stylesheet" href="editor.css">
+  <script defer src="frontmatter.js"></script>
+  <script defer src="editor.js"></script>
+</head>
+<body>
+  <header>
+    <strong>What I learnt!</strong>
+    <button id="new">+ New post</button>
+    <span id="status" role="status"></span>
+    <button id="save" disabled title="Ctrl / ⌘ S">Save</button>
+  </header>
+  <main>
+    <aside><h2>HTML posts</h2><nav></nav></aside>
+    <section>
+      <h2><label for="source">Source</label></h2>
+      <textarea id="source" disabled spellcheck="false" placeholder="Select or create a post"></textarea>
+    </section>
+    <section>
+      <h2>Live preview</h2>
+      <iframe title="Live preview" sandbox></iframe>
+    </section>
+  </main>
+  <dialog>
+    <form>
+      <strong>New post</strong>
+      <label>Title<input name="title" required autofocus></label>
+      <label>Date<input name="date" type="date" required></label>
+      <button type="button" id="cancel">Cancel</button>
+      <button type="submit">Create post</button>
+      <div role="alert"></div>
+    </form>
+  </dialog>
+  <div id="toast" role="alert"></div>
+</body>
+</html>
