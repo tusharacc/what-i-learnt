@@ -29,7 +29,7 @@ nav button { width: 100%; background: transparent; text-align: left; overflow-wr
 nav button[aria-current=true] { background: #22263a; color: #b0c6ff }
 textarea, iframe { width: 100%; flex: 1; border: 0; min-height: 0 }
 textarea { padding: 16px; resize: none; background: #141720; color: inherit; font: 14px/1.6 monospace; tab-size: 2 }
-iframe { background: white; color-scheme: light }
+iframe { background: #0d1117; color-scheme: dark }
 dialog { margin: auto; border-radius: 12px; border: 1px solid var(--border); padding: 24px; width: min(380px, 95vw) }
 dialog::backdrop { background: #0009 }
 label, input { display: block; width: 100% }
