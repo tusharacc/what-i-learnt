@@ -8,16 +8,20 @@ actors:
     name: Blog Author
   - id: A-reader
     name: Blog Reader
+  - id: A-developer
+    name: Blog Developer
   - id: A-github-pages
     name: GitHub Pages / Jekyll
     kind: system
 use_cases:
   - id: UC-001
     title: Publish a post on the blog
-    goal: Reader can read posts rendered with the shared post layout at blogs.tusharsaurabh.com
-    primary_actor: A-reader
+    goal: Author publishes posts so Readers can read them, rendered with the shared post layout, at 
+      blogs.tusharsaurabh.com
+    primary_actor: A-author
     secondary_actors:
       - A-github-pages
+      - A-reader
     stakeholders:
       - who: Blog Author
         interest: Posts render correctly and the site never breaks
@@ -83,7 +87,7 @@ use_cases:
         change: Added
       - version: 2
         task: t-20261231-2dfc
-        change: 'Changed: acceptance_criteria'
+        change: 'Changed: acceptance_criteria, goal, primary_actor, secondary_actors'
   - id: UC-002
     title: Exclude editor files from the site build
     goal: The local editor lives in the repo but is never built or deployed by Jekyll/GitHub Pages
@@ -261,16 +265,19 @@ use_cases:
         task: t-20261231-2dfc
         change: 'Changed: acceptance_criteria'
   - id: UC-004
-    title: Maintain the standard post stylesheet
-    goal: Posts share one standard stylesheet, extracted from the two existing HTML articles and the
-      post layout, so author preview and published blog look identical
+    title: Provide the standard post stylesheet
+    goal: Developer (with Claude) supplies one standard stylesheet, extracted from the two existing 
+      HTML articles and the post layout, which Author consumes so preview and published blog look 
+      identical
     level: subfunction
-    primary_actor: A-author
+    primary_actor: A-developer
     secondary_actors:
+      - A-author
       - A-github-pages
     stakeholders:
       - who: Blog Author
-        interest: Write posts without re-declaring CSS; preview matches the published result
+        interest: Consumes the stylesheet without writing or maintaining CSS; preview matches the 
+          published result
       - who: Blog Reader
         interest: A consistent look across all articles
     preconditions:
