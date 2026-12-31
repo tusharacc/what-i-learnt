@@ -22,13 +22,14 @@
       "frameId": null,
       "roundness": null,
       "seed": 1299461450,
-      "version": 1,
-      "versionNonce": 269195992,
+      "version": 2,
+      "versionNonce": 1044791407,
       "isDeleted": false,
       "boundElements": [],
-      "updated": 1,
+      "updated": 1798702503941,
       "link": null,
-      "locked": false
+      "locked": false,
+      "index": "a0"
     },
     {
       "id": "sys:boundary:label",
@@ -49,11 +50,11 @@
       "frameId": null,
       "roundness": null,
       "seed": 1654819954,
-      "version": 1,
-      "versionNonce": 1784178969,
+      "version": 2,
+      "versionNonce": 1620017665,
       "isDeleted": false,
       "boundElements": [],
-      "updated": 1,
+      "updated": 1798702503941,
       "link": null,
       "locked": false,
       "text": "What I learnt! blog",
@@ -64,7 +65,8 @@
       "verticalAlign": "middle",
       "containerId": null,
       "autoResize": true,
-      "lineHeight": 1.25
+      "lineHeight": 1.25,
+      "index": "a1"
     },
     {
       "id": "uc:UC-002",
@@ -85,8 +87,8 @@
       "frameId": null,
       "roundness": null,
       "seed": 502811899,
-      "version": 1,
-      "versionNonce": 1679412678,
+      "version": 2,
+      "versionNonce": 1403148943,
       "isDeleted": false,
       "boundElements": [
         {
@@ -110,9 +112,10 @@
           "id": "rel:UC-003:include:UC-002"
         }
       ],
-      "updated": 1,
+      "updated": 1798702503941,
       "link": null,
-      "locked": false
+      "locked": false,
+      "index": "a2"
     },
     {
       "id": "uc:UC-002:text",
@@ -133,11 +136,11 @@
       "frameId": null,
       "roundness": null,
       "seed": 23284935,
-      "version": 1,
-      "versionNonce": 1495730457,
+      "version": 2,
+      "versionNonce": 1915853281,
       "isDeleted": false,
       "boundElements": [],
-      "updated": 1,
+      "updated": 1798702503941,
       "link": null,
       "locked": false,
       "text": "UC-002\nExclude editor files\nfrom the site build",
@@ -148,7 +151,8 @@
       "verticalAlign": "middle",
       "containerId": "uc:UC-002",
       "autoResize": true,
-      "lineHeight": 1.25
+      "lineHeight": 1.25,
+      "index": "a3"
     },
     {
       "id": "uc:UC-003",
@@ -169,8 +173,8 @@
       "frameId": null,
       "roundness": null,
       "seed": 398025522,
-      "version": 1,
-      "versionNonce": 1006723139,
+      "version": 2,
+      "versionNonce": 917909679,
       "isDeleted": false,
       "boundElements": [
         {
@@ -186,9 +190,10 @@
           "id": "rel:UC-003:include:UC-002"
         }
       ],
-      "updated": 1,
+      "updated": 1798702503941,
       "link": null,
-      "locked": false
+      "locked": false,
+      "index": "a4"
     },
     {
       "id": "uc:UC-003:text",
@@ -209,11 +214,11 @@
       "frameId": null,
       "roundness": null,
       "seed": 70264364,
-      "version": 1,
-      "versionNonce": 521718138,
+      "version": 2,
+      "versionNonce": 1535489473,
       "isDeleted": false,
       "boundElements": [],
-      "updated": 1,
+      "updated": 1798702503941,
       "link": null,
       "locked": false,
       "text": "UC-003\nWrite an HTML post\nwith live preview",
@@ -224,7 +229,8 @@
       "verticalAlign": "middle",
       "containerId": "uc:UC-003",
       "autoResize": true,
-      "lineHeight": 1.25
+      "lineHeight": 1.25,
+      "index": "a5"
     },
     {
       "id": "uc:UC-001",
@@ -245,8 +251,8 @@
       "frameId": null,
       "roundness": null,
       "seed": 1839311066,
-      "version": 1,
-      "versionNonce": 766404079,
+      "version": 2,
+      "versionNonce": 1361724111,
       "isDeleted": false,
       "boundElements": [
         {
@@ -266,9 +272,10 @@
           "id": "edge:A-github-pages>UC-001"
         }
       ],
-      "updated": 1,
+      "updated": 1798702503941,
       "link": null,
-      "locked": false
+      "locked": false,
+      "index": "a6"
     },
     {
       "id": "uc:UC-001:text",
@@ -289,11 +296,11 @@
       "frameId": null,
       "roundness": null,
       "seed": 119720685,
-      "version": 1,
-      "versionNonce": 1031962583,
+      "version": 2,
+      "versionNonce": 1605064097,
       "isDeleted": false,
       "boundElements": [],
-      "updated": 1,
+      "updated": 1798702503941,
       "link": null,
       "locked": false,
       "text": "UC-001\nPublish a post on the\nblog",
@@ -304,7 +311,8 @@
       "verticalAlign": "middle",
       "containerId": "uc:UC-001",
       "autoResize": true,
-      "lineHeight": 1.25
+      "lineHeight": 1.25,
+      "index": "a7"
     },
     {
       "id": "actor:A-author",
@@ -327,8 +335,8 @@
       "frameId": null,
       "roundness": null,
       "seed": 1389060582,
-      "version": 1,
-      "versionNonce": 49724444,
+      "version": 2,
+      "versionNonce": 1133973743,
       "isDeleted": false,
       "boundElements": [
         {
@@ -340,9 +348,10 @@
           "id": "edge:A-author>UC-003"
         }
       ],
-      "updated": 1,
+      "updated": 1798702503941,
       "link": null,
-      "locked": false
+      "locked": false,
+      "index": "a8"
     },
     {
       "id": "actor:A-author:body",
@@ -365,11 +374,11 @@
       "frameId": null,
       "roundness": null,
       "seed": 288463428,
-      "version": 1,
-      "versionNonce": 1836247286,
+      "version": 2,
+      "versionNonce": 835844481,
       "isDeleted": false,
       "boundElements": [],
-      "updated": 1,
+      "updated": 1798702503941,
       "link": null,
       "locked": false,
       "points": [
@@ -386,7 +395,8 @@
       "startBinding": null,
       "endBinding": null,
       "startArrowhead": null,
-      "endArrowhead": null
+      "endArrowhead": null,
+      "index": "a9"
     },
     {
       "id": "actor:A-author:arms",
@@ -409,11 +419,11 @@
       "frameId": null,
       "roundness": null,
       "seed": 351323633,
-      "version": 1,
-      "versionNonce": 914019096,
+      "version": 2,
+      "versionNonce": 126163727,
       "isDeleted": false,
       "boundElements": [],
-      "updated": 1,
+      "updated": 1798702503941,
       "link": null,
       "locked": false,
       "points": [
@@ -430,7 +440,8 @@
       "startBinding": null,
       "endBinding": null,
       "startArrowhead": null,
-      "endArrowhead": null
+      "endArrowhead": null,
+      "index": "aA"
     },
     {
       "id": "actor:A-author:legs",
@@ -453,11 +464,11 @@
       "frameId": null,
       "roundness": null,
       "seed": 1555485722,
-      "version": 1,
-      "versionNonce": 1973011610,
+      "version": 2,
+      "versionNonce": 1933123937,
       "isDeleted": false,
       "boundElements": [],
-      "updated": 1,
+      "updated": 1798702503941,
       "link": null,
       "locked": false,
       "points": [
@@ -478,7 +489,8 @@
       "startBinding": null,
       "endBinding": null,
       "startArrowhead": null,
-      "endArrowhead": null
+      "endArrowhead": null,
+      "index": "aB"
     },
     {
       "id": "actor:A-author:label",
@@ -501,11 +513,11 @@
       "frameId": null,
       "roundness": null,
       "seed": 540854221,
-      "version": 1,
-      "versionNonce": 243102822,
+      "version": 2,
+      "versionNonce": 1366090031,
       "isDeleted": false,
       "boundElements": [],
-      "updated": 1,
+      "updated": 1798702503941,
       "link": null,
       "locked": false,
       "text": "Blog Author",
@@ -516,7 +528,8 @@
       "verticalAlign": "middle",
       "containerId": null,
       "autoResize": true,
-      "lineHeight": 1.25
+      "lineHeight": 1.25,
+      "index": "aC"
     },
     {
       "id": "actor:A-reader",
@@ -539,8 +552,8 @@
       "frameId": null,
       "roundness": null,
       "seed": 1830358504,
-      "version": 1,
-      "versionNonce": 1005969249,
+      "version": 2,
+      "versionNonce": 1898990913,
       "isDeleted": false,
       "boundElements": [
         {
@@ -548,9 +561,10 @@
           "id": "edge:A-reader>UC-001"
         }
       ],
-      "updated": 1,
+      "updated": 1798702503941,
       "link": null,
-      "locked": false
+      "locked": false,
+      "index": "aD"
     },
     {
       "id": "actor:A-reader:body",
@@ -573,11 +587,11 @@
       "frameId": null,
       "roundness": null,
       "seed": 1423715850,
-      "version": 1,
-      "versionNonce": 450441539,
+      "version": 2,
+      "versionNonce": 850846543,
       "isDeleted": false,
       "boundElements": [],
-      "updated": 1,
+      "updated": 1798702503941,
       "link": null,
       "locked": false,
       "points": [
@@ -594,7 +608,8 @@
       "startBinding": null,
       "endBinding": null,
       "startArrowhead": null,
-      "endArrowhead": null
+      "endArrowhead": null,
+      "index": "aE"
     },
     {
       "id": "actor:A-reader:arms",
@@ -617,11 +632,11 @@
       "frameId": null,
       "roundness": null,
       "seed": 1315647894,
-      "version": 1,
-      "versionNonce": 1524431988,
+      "version": 2,
+      "versionNonce": 588709153,
       "isDeleted": false,
       "boundElements": [],
-      "updated": 1,
+      "updated": 1798702503941,
       "link": null,
       "locked": false,
       "points": [
@@ -638,7 +653,8 @@
       "startBinding": null,
       "endBinding": null,
       "startArrowhead": null,
-      "endArrowhead": null
+      "endArrowhead": null,
+      "index": "aF"
     },
     {
       "id": "actor:A-reader:legs",
@@ -661,11 +677,11 @@
       "frameId": null,
       "roundness": null,
       "seed": 398146024,
-      "version": 1,
-      "versionNonce": 525905119,
+      "version": 2,
+      "versionNonce": 2075894127,
       "isDeleted": false,
       "boundElements": [],
-      "updated": 1,
+      "updated": 1798702503941,
       "link": null,
       "locked": false,
       "points": [
@@ -686,7 +702,8 @@
       "startBinding": null,
       "endBinding": null,
       "startArrowhead": null,
-      "endArrowhead": null
+      "endArrowhead": null,
+      "index": "aG"
     },
     {
       "id": "actor:A-reader:label",
@@ -709,11 +726,11 @@
       "frameId": null,
       "roundness": null,
       "seed": 1538670570,
-      "version": 1,
-      "versionNonce": 324118879,
+      "version": 2,
+      "versionNonce": 1750905089,
       "isDeleted": false,
       "boundElements": [],
-      "updated": 1,
+      "updated": 1798702503941,
       "link": null,
       "locked": false,
       "text": "Blog Reader",
@@ -724,7 +741,8 @@
       "verticalAlign": "middle",
       "containerId": null,
       "autoResize": true,
-      "lineHeight": 1.25
+      "lineHeight": 1.25,
+      "index": "aH"
     },
     {
       "id": "actor:A-github-pages",
@@ -747,8 +765,8 @@
       "frameId": null,
       "roundness": null,
       "seed": 1985500846,
-      "version": 1,
-      "versionNonce": 1908336490,
+      "version": 2,
+      "versionNonce": 1573100431,
       "isDeleted": false,
       "boundElements": [
         {
@@ -760,9 +778,10 @@
           "id": "edge:A-github-pages>UC-001"
         }
       ],
-      "updated": 1,
+      "updated": 1798702503941,
       "link": null,
-      "locked": false
+      "locked": false,
+      "index": "aI"
     },
     {
       "id": "actor:A-github-pages:body",
@@ -785,11 +804,11 @@
       "frameId": null,
       "roundness": null,
       "seed": 1579859182,
-      "version": 1,
-      "versionNonce": 487975024,
+      "version": 2,
+      "versionNonce": 109111521,
       "isDeleted": false,
       "boundElements": [],
-      "updated": 1,
+      "updated": 1798702503941,
       "link": null,
       "locked": false,
       "points": [
@@ -806,7 +825,8 @@
       "startBinding": null,
       "endBinding": null,
       "startArrowhead": null,
-      "endArrowhead": null
+      "endArrowhead": null,
+      "index": "aJ"
     },
     {
       "id": "actor:A-github-pages:arms",
@@ -829,11 +849,11 @@
       "frameId": null,
       "roundness": null,
       "seed": 1056044435,
-      "version": 1,
-      "versionNonce": 1962756865,
+      "version": 2,
+      "versionNonce": 1292325295,
       "isDeleted": false,
       "boundElements": [],
-      "updated": 1,
+      "updated": 1798702503941,
       "link": null,
       "locked": false,
       "points": [
@@ -850,7 +870,8 @@
       "startBinding": null,
       "endBinding": null,
       "startArrowhead": null,
-      "endArrowhead": null
+      "endArrowhead": null,
+      "index": "aK"
     },
     {
       "id": "actor:A-github-pages:legs",
@@ -873,11 +894,11 @@
       "frameId": null,
       "roundness": null,
       "seed": 460096026,
-      "version": 1,
-      "versionNonce": 333893930,
+      "version": 2,
+      "versionNonce": 1729307841,
       "isDeleted": false,
       "boundElements": [],
-      "updated": 1,
+      "updated": 1798702503941,
       "link": null,
       "locked": false,
       "points": [
@@ -898,7 +919,8 @@
       "startBinding": null,
       "endBinding": null,
       "startArrowhead": null,
-      "endArrowhead": null
+      "endArrowhead": null,
+      "index": "aL"
     },
     {
       "id": "actor:A-github-pages:label",
@@ -921,11 +943,11 @@
       "frameId": null,
       "roundness": null,
       "seed": 1455115494,
-      "version": 1,
-      "versionNonce": 409745870,
+      "version": 2,
+      "versionNonce": 581911503,
       "isDeleted": false,
       "boundElements": [],
-      "updated": 1,
+      "updated": 1798702503941,
       "link": null,
       "locked": false,
       "text": "GitHub Pages /\nJekyll",
@@ -936,7 +958,8 @@
       "verticalAlign": "middle",
       "containerId": null,
       "autoResize": true,
-      "lineHeight": 1.25
+      "lineHeight": 1.25,
+      "index": "aM"
     },
     {
       "id": "edge:A-author>UC-002",
@@ -957,11 +980,11 @@
       "frameId": null,
       "roundness": null,
       "seed": 1943195802,
-      "version": 1,
-      "versionNonce": 1129406545,
+      "version": 2,
+      "versionNonce": 364045473,
       "isDeleted": false,
       "boundElements": [],
-      "updated": 1,
+      "updated": 1798702503941,
       "link": null,
       "locked": false,
       "points": [
@@ -987,7 +1010,8 @@
       },
       "startArrowhead": null,
       "endArrowhead": null,
-      "elbowed": false
+      "elbowed": false,
+      "index": "aN"
     },
     {
       "id": "edge:A-github-pages>UC-002",
@@ -1008,11 +1032,11 @@
       "frameId": null,
       "roundness": null,
       "seed": 59469972,
-      "version": 1,
-      "versionNonce": 616522432,
+      "version": 2,
+      "versionNonce": 2127819247,
       "isDeleted": false,
       "boundElements": [],
-      "updated": 1,
+      "updated": 1798702503941,
       "link": null,
       "locked": false,
       "points": [
@@ -1038,43 +1062,8 @@
       },
       "startArrowhead": null,
       "endArrowhead": null,
-      "elbowed": false
-    },
-    {
-      "id": "rel:UC-002:include:UC-001:label",
-      "type": "text",
-      "x": 514,
-      "y": 335,
-      "width": 76,
-      "height": 18,
-      "angle": 0,
-      "strokeColor": "#1e1e1e",
-      "backgroundColor": "transparent",
-      "fillStyle": "solid",
-      "strokeWidth": 2,
-      "strokeStyle": "solid",
-      "roughness": 1,
-      "opacity": 100,
-      "groupIds": [],
-      "frameId": null,
-      "roundness": null,
-      "seed": 1264251466,
-      "version": 1,
-      "versionNonce": 1440547943,
-      "isDeleted": false,
-      "boundElements": [],
-      "updated": 1,
-      "link": null,
-      "locked": false,
-      "text": "«include»",
-      "originalText": "«include»",
-      "fontSize": 14,
-      "fontFamily": 1,
-      "textAlign": "center",
-      "verticalAlign": "middle",
-      "containerId": null,
-      "autoResize": true,
-      "lineHeight": 1.25
+      "elbowed": false,
+      "index": "aO"
     },
     {
       "id": "rel:UC-002:include:UC-001",
@@ -1095,11 +1084,11 @@
       "frameId": null,
       "roundness": null,
       "seed": 1322003142,
-      "version": 1,
-      "versionNonce": 1877481233,
+      "version": 2,
+      "versionNonce": 1786633231,
       "isDeleted": false,
       "boundElements": [],
-      "updated": 1,
+      "updated": 1798702503941,
       "link": null,
       "locked": false,
       "points": [
@@ -1125,7 +1114,8 @@
       },
       "startArrowhead": null,
       "endArrowhead": "arrow",
-      "elbowed": false
+      "elbowed": false,
+      "index": "aQ"
     },
     {
       "id": "edge:A-author>UC-003",
@@ -1146,11 +1136,11 @@
       "frameId": null,
       "roundness": null,
       "seed": 1099369760,
-      "version": 1,
-      "versionNonce": 1711788049,
+      "version": 2,
+      "versionNonce": 1776873569,
       "isDeleted": false,
       "boundElements": [],
-      "updated": 1,
+      "updated": 1798702503941,
       "link": null,
       "locked": false,
       "points": [
@@ -1176,7 +1166,8 @@
       },
       "startArrowhead": null,
       "endArrowhead": null,
-      "elbowed": false
+      "elbowed": false,
+      "index": "aR"
     },
     {
       "id": "rel:UC-003:include:UC-002:label",
@@ -1197,11 +1188,11 @@
       "frameId": null,
       "roundness": null,
       "seed": 516402179,
-      "version": 1,
-      "versionNonce": 168432210,
+      "version": 2,
+      "versionNonce": 967148079,
       "isDeleted": false,
       "boundElements": [],
-      "updated": 1,
+      "updated": 1798702503941,
       "link": null,
       "locked": false,
       "text": "«include»",
@@ -1212,7 +1203,8 @@
       "verticalAlign": "middle",
       "containerId": null,
       "autoResize": true,
-      "lineHeight": 1.25
+      "lineHeight": 1.25,
+      "index": "aS"
     },
     {
       "id": "rel:UC-003:include:UC-002",
@@ -1233,11 +1225,11 @@
       "frameId": null,
       "roundness": null,
       "seed": 153823591,
-      "version": 1,
-      "versionNonce": 24637569,
+      "version": 2,
+      "versionNonce": 1057897537,
       "isDeleted": false,
       "boundElements": [],
-      "updated": 1,
+      "updated": 1798702503941,
       "link": null,
       "locked": false,
       "points": [
@@ -1263,7 +1255,8 @@
       },
       "startArrowhead": null,
       "endArrowhead": "arrow",
-      "elbowed": false
+      "elbowed": false,
+      "index": "aT"
     },
     {
       "id": "edge:A-reader>UC-001",
@@ -1284,11 +1277,11 @@
       "frameId": null,
       "roundness": null,
       "seed": 1432053870,
-      "version": 1,
-      "versionNonce": 986643455,
+      "version": 2,
+      "versionNonce": 758342735,
       "isDeleted": false,
       "boundElements": [],
-      "updated": 1,
+      "updated": 1798702503941,
       "link": null,
       "locked": false,
       "points": [
@@ -1314,7 +1307,8 @@
       },
       "startArrowhead": null,
       "endArrowhead": null,
-      "elbowed": false
+      "elbowed": false,
+      "index": "aU"
     },
     {
       "id": "edge:A-github-pages>UC-001",
@@ -1335,11 +1329,11 @@
       "frameId": null,
       "roundness": null,
       "seed": 1595232417,
-      "version": 1,
-      "versionNonce": 1396458790,
+      "version": 2,
+      "versionNonce": 2103381025,
       "isDeleted": false,
       "boundElements": [],
-      "updated": 1,
+      "updated": 1798702503941,
       "link": null,
       "locked": false,
       "points": [
@@ -1365,7 +1359,8 @@
       },
       "startArrowhead": null,
       "endArrowhead": null,
-      "elbowed": false
+      "elbowed": false,
+      "index": "aV"
     }
   ],
   "appState": {
