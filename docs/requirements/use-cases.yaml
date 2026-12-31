@@ -21,7 +21,6 @@ use_cases:
     primary_actor: A-author
     secondary_actors:
       - A-github-pages
-      - A-reader
     stakeholders:
       - who: Blog Author
         interest: Posts render correctly and the site never breaks
@@ -34,7 +33,6 @@ use_cases:
       - GitHub Pages builds the site with Jekyll using _config.yml
       - Jekyll renders each file in _posts/ using _layouts/post.html
       - System publishes the site at blogs.tusharsaurabh.com
-      - Reader opens a post
     errors:
       - at: 1
         condition: Non-site files (editor sources, scripts, dependencies) are not excluded or are 
@@ -65,8 +63,6 @@ use_cases:
           actor: A-author
         - id: gh
           actor: A-github-pages
-        - id: reader
-          actor: A-reader
       steps:
         - from: author
           to: gh
@@ -74,13 +70,6 @@ use_cases:
         - from: gh
           to: gh
           msg: jekyll build (_config.yml, _layouts/post.html, _posts/*)
-        - from: reader
-          to: gh
-          msg: GET post page
-        - from: gh
-          to: reader
-          msg: rendered post
-          reply: true
     history:
       - version: 1
         task: t-20261231-4738
@@ -266,7 +255,7 @@ use_cases:
         change: 'Changed: acceptance_criteria'
   - id: UC-004
     title: Provide the standard post stylesheet
-    goal: Developer (with Claude) supplies one standard stylesheet, extracted from the two existing 
+    goal: Developer (with Claude) maintains one standard stylesheet, extracted from the two existing
       HTML articles and the post layout, which Author consumes so preview and published blog look 
       identical
     level: subfunction

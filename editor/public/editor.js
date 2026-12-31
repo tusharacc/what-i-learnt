@@ -31,6 +31,7 @@ function update() {
 async function run(action) {
   if (busy) return;
   busy = true;
+  closeMenu();
   update();
   try {
     await action();
@@ -45,9 +46,118 @@ async function run(action) {
   }
 }
 
-function preview() {
-  $('iframe').srcdoc = stripFrontMatter(source.value);
+function escapeHTML(text) {
+  return text.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;');
 }
+
+function postHeader(meta) {
+  if (/^hide_post_header:[ \t]*true\s*$/m.test(meta)) return '';
+  let title = meta.match(/^title:[ \t]*(.*)$/m)?.[1].trim() || '';
+  if (title.startsWith('"')) {
+    try { title = JSON.parse(title); } catch { /* Incomplete title while typing. */ }
+  } else {
+    title = title.replace(/^'(.*)'$/, '$1').replaceAll("''", "'");
+  }
+  const date = meta.match(/^date:[ \t]*['"]?(\d{4}-\d\d-\d\d)/m)?.[1] || current?.slice(0, 10);
+  const month = date && Number.isFinite(Date.parse(date))
+    ? new Date(date).toLocaleDateString('en-US', { month: 'long', year: 'numeric', timeZone: 'UTC' }) : '';
+  return `<header class="post-header">
+    <h1 class="post-title">${escapeHTML(title)}</h1>
+    <div class="post-meta-line">
+      <span>Tushar Saurabh</span>
+      <span class="dot">·</span>
+      <time datetime="${escapeHTML(date || '')}">${month}</time>
+    </div>
+  </header>`;
+}
+
+function preview() {
+  const body = stripFrontMatter(source.value);
+  const meta = source.value.slice(0, source.value.length - body.length);
+  $('iframe').srcdoc = `<base href="${location.origin}/"><link rel="stylesheet" href="/assets/post.css">
+    <div class="post-wrapper">${postHeader(meta)}${body}</div>`;
+}
+
+const menu = $('#ctxmenu');
+const picker = $('#image');
+
+function insert({ value, selStart, selEnd }) {
+  source.value = value;
+  source.focus();
+  source.setSelectionRange(selStart, selEnd);
+  update();
+  preview();
+}
+
+function addMenuItem(label, pick) {
+  const li = document.createElement('li');
+  li.setAttribute('role', 'none');
+  const button = document.createElement('button');
+  button.setAttribute('role', 'menuitem');
+  button.textContent = label;
+  button.onclick = () => {
+    menu.hidden = true;
+    if (!busy && current) pick();
+  };
+  li.append(button);
+  menu.append(li);
+}
+
+for (const item of snippets.items) {
+  addMenuItem(item.label, () => insert(snippets.apply(source.value, source.selectionStart, source.selectionEnd, item)));
+}
+addMenuItem('Insert image…', () => picker.click());
+
+picker.onchange = () => {
+  const file = picker.files[0];
+  picker.value = '';
+  if (!file || !current) return;
+  const start = source.selectionStart;
+  const end = source.selectionEnd;
+  run(async () => {
+    const response = await fetch('/api/images?name=' + encodeURIComponent(file.name), {
+      method: 'POST', headers: { 'Content-Type': file.type }, body: file
+    });
+    const result = await response.json();
+    if (!response.ok) throw new Error(result.error);
+    const alt = escapeHTML(file.name.replace(/\.[^.]+$/, ''));
+    const before = source.value.slice(0, start) + `<img src="${result.path}" alt="`;
+    insert({ value: before + alt + '">' + source.value.slice(end),
+      selStart: before.length, selEnd: before.length + alt.length });
+  });
+};
+
+source.onmousedown = event => {
+  if (event.button === 2 && current && !busy) {
+    event.preventDefault();
+    source.focus();
+  }
+};
+
+source.oncontextmenu = event => {
+  if (!current || busy) return;
+  event.preventDefault();
+  menu.hidden = false;
+  menu.style.left = Math.max(0, Math.min(event.clientX, innerWidth - menu.offsetWidth)) + 'px';
+  menu.style.top = Math.max(0, Math.min(event.clientY, innerHeight - menu.offsetHeight)) + 'px';
+};
+
+function closeMenu() {
+  menu.hidden = true;
+}
+
+menu.onmousedown = event => event.preventDefault();
+document.addEventListener('mousedown', event => {
+  if (!menu.contains(event.target)) closeMenu();
+});
+document.addEventListener('keydown', event => {
+  if (event.key === 'Escape') closeMenu();
+});
+window.addEventListener('blur', closeMenu);
+source.addEventListener('blur', closeMenu);
+window.addEventListener('scroll', event => {
+  if (event.target !== menu) closeMenu();
+}, true);
 
 function openPost({ name, content }) {
   current = name;

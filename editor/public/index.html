@@ -6,6 +6,7 @@
   <title>What I learnt! · Local editor</title>
   <link rel="stylesheet" href="editor.css">
   <script defer src="frontmatter.js"></script>
+  <script defer src="snippets.js"></script>
   <script defer src="editor.js"></script>
 </head>
 <body>
@@ -26,6 +27,8 @@
       <iframe title="Live preview" sandbox></iframe>
     </section>
   </main>
+  <ul id="ctxmenu" role="menu" hidden></ul>
+  <input id="image" type="file" hidden accept="image/png,image/jpeg,image/gif,image/webp,image/svg+xml">
   <dialog>
     <form>
       <strong>New post</strong>

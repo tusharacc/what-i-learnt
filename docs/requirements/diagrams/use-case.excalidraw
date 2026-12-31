@@ -1521,57 +1521,6 @@
       "elbowed": false
     },
     {
-      "id": "edge:A-reader>UC-001",
-      "type": "arrow",
-      "x": 264,
-      "y": 500,
-      "width": 102,
-      "height": 0,
-      "angle": 0,
-      "strokeColor": "#1e1e1e",
-      "backgroundColor": "transparent",
-      "fillStyle": "solid",
-      "strokeWidth": 2,
-      "strokeStyle": "solid",
-      "roughness": 1,
-      "opacity": 100,
-      "groupIds": [],
-      "frameId": null,
-      "roundness": null,
-      "seed": 1432053870,
-      "version": 1,
-      "versionNonce": 986643455,
-      "isDeleted": false,
-      "boundElements": [],
-      "updated": 1,
-      "link": null,
-      "locked": false,
-      "points": [
-        [
-          0,
-          0
-        ],
-        [
-          102,
-          0
-        ]
-      ],
-      "lastCommittedPoint": null,
-      "startBinding": {
-        "elementId": "actor:A-reader",
-        "focus": 0,
-        "gap": 6
-      },
-      "endBinding": {
-        "elementId": "uc:UC-001",
-        "focus": 0,
-        "gap": 6
-      },
-      "startArrowhead": null,
-      "endArrowhead": null,
-      "elbowed": false
-    },
-    {
       "id": "edge:A-author>UC-002",
       "type": "arrow",
       "x": 263.9,
