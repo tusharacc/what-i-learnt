@@ -1,0 +1,15 @@
+sequenceDiagram
+    autonumber
+    actor author as Blog Author
+    participant ui as Editor UI (browser)
+    participant srv as Local editor server
+    participant fs as assets/ directory
+    author->>ui: choose image file
+    ui->>srv: POST /api/images
+    srv->>fs: write assets/SAFE-NAME
+    alt valid image
+        srv-->>ui: 201 with path /assets/NAME
+        ui->>ui: insert img tag, refresh preview
+    else invalid type or too large
+        srv-->>ui: 4xx error
+    end
