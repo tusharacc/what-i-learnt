@@ -75,6 +75,7 @@ function preview() {
   const body = stripFrontMatter(source.value);
   const meta = source.value.slice(0, source.value.length - body.length);
   $('iframe').srcdoc = `<base href="${location.origin}/"><link rel="stylesheet" href="/assets/post.css">
+    <style>html { background: var(--bg); color-scheme: dark }</style>
     <div class="post-wrapper">${postHeader(meta)}${body}</div>`;
 }
 

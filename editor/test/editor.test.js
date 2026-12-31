@@ -16,6 +16,18 @@ test('preview removes only a complete leading front matter block', () => {
   }
 });
 
+test('preview uses a dark background before and after post styles load', () => {
+  const css = fs.readFileSync(path.resolve(__dirname, '../public/editor.css'), 'utf8');
+  const frame = css.match(/^iframe\s*\{([^}]*)\}/m)[1];
+  assert.match(frame, /background:\s*#0d1117/);
+  assert.match(frame, /color-scheme:\s*dark/);
+
+  const editor = fs.readFileSync(path.resolve(__dirname, '../public/editor.js'), 'utf8');
+  const preview = editor.match(/\.srcdoc\s*=\s*`([^`]*)`/)[1];
+  assert.match(preview, /html\s*\{[^}]*background:\s*var\(--bg\)/);
+  assert.match(preview, /color-scheme:\s*dark/);
+});
+
 test('local editor API', async t => {
   // Run a disposable copy so no test can modify the repository posts.
   const root = fs.mkdtempSync(path.join(os.tmpdir(), 'post-editor-'));
